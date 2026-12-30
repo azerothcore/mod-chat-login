@@ -5,6 +5,7 @@
 #include "ChannelMgr.h"
 #include "Chat.h"
 #include "Configuration/Config.h"
+#include "DatabaseEnv.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 
