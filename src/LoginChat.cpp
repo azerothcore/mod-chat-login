@@ -2,6 +2,7 @@
     This plugin can be used for common player customizations
  */
 
+#include "Channel.h"
 #include "ChannelMgr.h"
 #include "Chat.h"
 #include "Configuration/Config.h"
@@ -23,10 +24,8 @@ public:
         if (!result)
             return;
 
-    	if (ChannelMgr* cMgr = ChannelMgr::forTeam(player->GetTeamId()))
-    	{
-        	if (Channel* channel = cMgr->GetJoinChannel("world", 9))
-            	channel->JoinChannel(player, "");
+    	if (Channel* channel = sChannelMgr.GetOrCreateChannel(player->GetTeamId(), channelName, 0))
+            channel->JoinChannel(player, "");
 
     		cMgr->LoadChannels();
         }
